@@ -13,11 +13,13 @@ paramerts = {
     'lang':'ru'
 }
 
-responce = requests.get('url, paramers=paramerts')
+responce = requests.get(url, params=paramerts)
 
-temperature = responce['main'['temp']]
-description = responce['weather'][0]['description']
+weather = responce.json()
+
+temperature = weather['main']['temp']
+description = weather['weather'][0]['description']
 
 print(f'Погода в городе {city}:')
-print(f'Температура: {temperature}')
-print(f'Описание: {description}')
+print(f'Температура: {temperature}°C')
+print(f'Описание: {description.capitalize()}')
